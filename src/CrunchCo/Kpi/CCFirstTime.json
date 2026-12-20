@@ -1,0 +1,29 @@
+{
+ "name": "CCFirstTime",
+ "label": "Shipped first time",
+ "description": "Lines of closed store orders that did not need a second shipment",
+ "baseObject": "SalesOrderLine",
+ "status": "Active",
+ "type": "DeepSee",
+ "watchingThreshold": 97,
+ "warningThreshold": 94,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStoreOrderLines",
+  "kpiMeasure": "%COUNT",
+  "valueType": "percentage",
+  "kpiConditions": [
+   "[firstTime].[H1].[firstTime].&[FirstTime]"
+  ],
+  "baseConditions": [
+   "%OR({[firstTime].[H1].[firstTime].&[FirstTime],[firstTime].[H1].[firstTime].&[SecondShipment]})"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "basket",
+    "label": "Basket",
+    "cubeDimension": "[basket].[H1].[basket]"
+   }
+  ]
+ }
+}

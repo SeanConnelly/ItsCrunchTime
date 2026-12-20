@@ -1,0 +1,29 @@
+{
+ "name": "CCComponentShort",
+ "label": "Component shortage",
+ "description": "Components whose stock and deliveries do not cover store orders or the demand plan in the shortage window",
+ "baseObject": "Product",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Component Short",
+ "defaultIssueSeverity": 1,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCComponentCover",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[level].[H1].[level].&[Short]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "component",
+    "label": "Component",
+    "cubeDimension": "[component].[H1].[component]"
+   }
+  ]
+ }
+}

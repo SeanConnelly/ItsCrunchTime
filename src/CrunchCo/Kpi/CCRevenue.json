@@ -1,0 +1,29 @@
+{
+ "name": "CCRevenue",
+ "label": "Revenue by basket",
+ "description": "Value of the baskets shipped to stores",
+ "baseObject": "SalesOrderLine",
+ "status": "Active",
+ "type": "DeepSee",
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStoreOrderLines",
+  "kpiMeasure": "valueShipped",
+  "valueType": "raw",
+  "kpiConditions": [],
+  "kpiDimensions": [
+   {
+    "name": "basket",
+    "label": "Basket",
+    "cubeDimension": "[basket].[H1].[basket]"
+   },
+   {
+    "name": "store",
+    "label": "Store",
+    "cubeDimension": "[store].[H1].[store]"
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "CCLateOrders",
+ "label": "Late store orders",
+ "description": "Store orders with a line not shipped past the committed ship date",
+ "baseObject": "SalesOrderLine",
+ "status": "Active",
+ "type": "DeepSee",
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStoreOrderLines",
+  "kpiMeasure": "lateOrders",
+  "valueType": "raw",
+  "kpiConditions": [
+   "%OR({[state].[H1].[state].&[Late],[state].[H1].[state].&[Overdue]})"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "store",
+    "label": "Store",
+    "cubeDimension": "[store].[H1].[store]"
+   },
+   {
+    "name": "basket",
+    "label": "Basket",
+    "cubeDimension": "[basket].[H1].[basket]"
+   }
+  ]
+ }
+}

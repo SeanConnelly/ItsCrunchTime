@@ -1,0 +1,99 @@
+table Outstanding
+	lineageTag: a860ed99-26b2-41b7-d4dc-a2d00610ab2c
+
+	measure 'Overdue units' =
+			CALCULATE ( SUM ( Outstanding[Units] ), Outstanding[Days late] > 0 )
+		formatString: #,0
+		lineageTag: bfa360bb-6a61-08c9-2363-1e7af2e9d88b
+
+	measure 'Overdue value' =
+			CALCULATE ( SUM ( Outstanding[Value] ), Outstanding[Days late] > 0 )
+		formatString: \$#,0
+		lineageTag: 0eef0019-2bc3-8f9b-12d4-efc5764c67d6
+
+	measure 'Units short now' =
+			CALCULATE ( [Overdue units], KEEPFILTERS ( Component[Cover] = "Short" ) )
+		formatString: #,0
+		lineageTag: e7d89b44-ec80-90af-9e5e-86854cf7b936
+
+	measure 'Delivered on time' =
+			DIVIDE ( SUM ( Arrival[OnTime] ), COUNTROWS ( Arrival ) )
+		formatString: 0.0%
+		lineageTag: ec64512a-32a6-3a90-db64-381fee4e6c61
+
+	measure 'Call first' =
+			VAR Owing = FILTER ( ADDCOLUMNS ( VALUES ( Supplier[Supplier] ), "@units", [Units short now] ), [@units] > 0 )
+			VAR TopRow = TOPN ( 1, Owing, [@units], DESC, Supplier[Supplier], ASC )
+			VAR TopName = MAXX ( TopRow, Supplier[Supplier] )
+			VAR What = CONCATENATEX ( FILTER ( VALUES ( Component[Component] ), CALCULATE ( [Units short now], Supplier[Supplier] = TopName ) > 0 ), Component[Component], " and " )
+			RETURN IF ( ISEMPTY ( TopRow ), "No overdue goods here are for a component that is short.", TopName & ": " & FORMAT ( MAXX ( TopRow, [@units] ), "#,0" ) & " overdue units of " & What & ", which is short." )
+		lineageTag: 453d6e43-c641-d69c-f6dd-8412e5695814
+
+	measure 'Counted for' =
+			"Counted for " & FORMAT ( MAX ( Supplier[CountedFor] ), "d mmm yyyy" )
+		lineageTag: 61b42d9d-32fb-0c55-5457-fb1f9fc66adc
+
+	column Stage
+		dataType: string
+		lineageTag: d2df0509-7149-71b8-6b71-bd8a309bd035
+		summarizeBy: none
+		sourceColumn: Stage
+
+	column Record
+		dataType: string
+		isHidden
+		lineageTag: 52c227c8-1ca7-9665-6878-8ad069ef2c1b
+		summarizeBy: none
+		sourceColumn: Record
+
+	column SupplierId
+		dataType: string
+		isHidden
+		lineageTag: e4d75550-a7fb-0706-4545-22fc56906021
+		summarizeBy: none
+		sourceColumn: SupplierId
+
+	column ComponentId
+		dataType: string
+		isHidden
+		lineageTag: ca2fbe40-c746-45ed-e4db-a1b9777773f8
+		summarizeBy: none
+		sourceColumn: ComponentId
+
+	column DueOn
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: ddd86393-2226-b64a-9bc3-e522630e9e5a
+		summarizeBy: none
+		sourceColumn: DueOn
+
+	column Units
+		dataType: double
+		formatString: #,0
+		lineageTag: 94b5f269-f127-81f6-7408-705d282a21ed
+		summarizeBy: none
+		sourceColumn: Units
+
+	column Value
+		dataType: double
+		formatString: \$#,0
+		lineageTag: a77e5877-b95b-3591-d02f-ece57994cc01
+		summarizeBy: none
+		sourceColumn: Value
+
+	column 'Days late' = INT ( MAX ( Supplier[CountedFor] ) - Outstanding[DueOn] )
+		dataType: int64
+		formatString: 0
+		lineageTag: 50574689-b417-6834-2281-79a004a1a60d
+		summarizeBy: none
+
+	partition Outstanding = m
+		mode: import
+		source =
+				let
+					Source = Odbc.Query("Driver={InterSystems IRIS ODBC35};Server=" & Server & ";Port=" & Port & ";Database=SC;", "select * from CrunchCo_BI.Outstanding"),
+					Typed = Table.TransformColumnTypes(Source, {{"Stage", type text}, {"Record", type text}, {"SupplierId", type text}, {"ComponentId", type text}, {"DueOn", type date}, {"Units", type number}, {"Value", type number}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

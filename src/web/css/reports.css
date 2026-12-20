@@ -1,0 +1,7 @@
+/* ---- Reports: the list of reports and the report being read ---- */
+.list.rep { grid-template-columns:minmax(10em,1fr) auto; }
+.rp p { margin:6px 0; } .rp .tt { margin-top:14px; color:var(--ink); text-transform:uppercase; letter-spacing:.08em; font-size:.87em; }
+.rp table { margin-top:2px; } .rp .note { border-left:3px solid var(--ink); padding-left:10px; margin:8px 0; }
+.rp td.nd, .rp td.na { color:var(--mid); }
+.rp .go { margin:6px 0 8px; padding-bottom:8px; border-bottom:1px solid var(--rule); } .rp .go .w { margin-left:auto; }
+.rp .season td:first-child { width:26%; } .rp .season td:nth-child(4) { width:30%; color:var(--mid); }

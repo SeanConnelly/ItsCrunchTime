@@ -1,0 +1,34 @@
+{
+ "name": "CCPurchaseLinesLate",
+ "label": "Purchase lines not shipped",
+ "description": "Purchase order lines the supplier has not shipped, more than the tolerance past the ship date",
+ "baseObject": "PurchaseOrderLine",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Purchase Line Not Shipped",
+ "defaultIssueSeverity": 3,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCPurchaseOrderLines",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[state].[H1].[state].&[Overdue]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "supplier",
+    "label": "Supplier",
+    "cubeDimension": "[supplier].[H1].[supplier]"
+   },
+   {
+    "name": "component",
+    "label": "Component",
+    "cubeDimension": "[component].[H1].[component]"
+   }
+  ]
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "name": "CCShortage",
+ "transformation": {
+  "name": "CCShortageChanges",
+  "rules": [
+   {
+    "description": "Bring an open order line forward to the day the component is needed",
+    "name": "CCBringForward",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Shortage).BringForward()",
+    "parameters": [
+     "needBy"
+    ],
+    "preprocessor": {
+     "expression": "##class(CrunchCo.Scenario.Shortage).Lines()",
+     "type": "ObjectScript",
+     "parameters": [
+      "productId",
+      "needBy"
+     ],
+     "transformationParameterIdx": 1,
+     "transformationParameter": "lineId"
+    },
+    "callAction": "Carry Out Option"
+   }
+  ]
+ },
+ "validation": {
+  "name": "CCShortageChecks",
+  "rules": [
+   {
+    "description": "The line still has units to ship",
+    "name": "CCLineIsOpen",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Shortage).IsOpen()",
+    "parameters": [
+     "lineId"
+    ]
+   }
+  ]
+ },
+ "impact": {
+  "name": "CCShortageImpacts",
+  "rules": [
+   {
+    "description": "Baskets short afterwards",
+    "name": "CCBasketsShort",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Shortage).BasketsShort()",
+    "parameters": [
+     "productId"
+    ]
+   },
+   {
+    "description": "Units left at the lowest point",
+    "name": "CCReserve",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Shortage).Reserve()",
+    "parameters": [
+     "productId"
+    ]
+   },
+   {
+    "description": "Days sooner than ordered the supplier has to ship",
+    "name": "CCDaysSooner",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Shortage).DaysSooner()",
+    "parameters": [
+     "lineId",
+     "needBy"
+    ]
+   }
+  ]
+ },
+ "recommendation": "CrunchCo.Rule.RecommendOrderLine",
+ "transformationValidationRulesMapping": [
+  {
+   "transformationRuleName": "CCBringForward",
+   "validationRuleNames": [
+    "CCLineIsOpen"
+   ]
+  }
+ ]
+}

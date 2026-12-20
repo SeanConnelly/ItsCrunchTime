@@ -1,0 +1,12 @@
+relationship e7a4d13b-4049-bfbd-099e-a819e0ddee29
+	fromColumn: Arrival.SupplierId
+	toColumn: Supplier.SupplierId
+
+relationship e4d75550-a7fb-0706-4545-22fc56906021
+	fromColumn: Outstanding.SupplierId
+	toColumn: Supplier.SupplierId
+
+relationship ca2fbe40-c746-45ed-e4db-a1b9777773f8
+	fromColumn: Outstanding.ComponentId
+	toColumn: Component.ComponentId
+

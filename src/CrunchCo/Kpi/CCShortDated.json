@@ -1,0 +1,29 @@
+{
+ "name": "CCShortDated",
+ "label": "Short-dated stock",
+ "description": "Units on hand too close to expiry to send to stores, as a share of units on hand",
+ "baseObject": "ProductInventory",
+ "status": "Active",
+ "type": "DeepSee",
+ "watchingThreshold": 20,
+ "warningThreshold": 40,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStock",
+  "kpiMeasure": "units",
+  "valueType": "percentage",
+  "kpiConditions": [
+   "[shelf].[H1].[shelf].&[ShortDated]"
+  ],
+  "baseConditions": [
+   "%OR({[shelf].[H1].[shelf].&[Expired],[shelf].[H1].[shelf].&[ShortDated],[shelf].[H1].[shelf].&[LeavesThisWeek],[shelf].[H1].[shelf].&[Good],[shelf].[H1].[shelf].&[Hold],[shelf].[H1].[shelf].&[NoDate]})"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "component",
+    "label": "Component",
+    "cubeDimension": "[component].[H1].[component]"
+   }
+  ]
+ }
+}

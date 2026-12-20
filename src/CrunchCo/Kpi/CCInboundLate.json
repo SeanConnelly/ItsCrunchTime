@@ -1,0 +1,34 @@
+{
+ "name": "CCInboundLate",
+ "label": "Inbound not received",
+ "description": "Supplier shipments in transit and more than the tolerance past the expected arrival",
+ "baseObject": "SupplyShipment",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Inbound Not Received",
+ "defaultIssueSeverity": 3,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCSupplyShipments",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[arrival].[H1].[arrival].&[Overdue]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "supplier",
+    "label": "Supplier",
+    "cubeDimension": "[supplier].[H1].[supplier]"
+   },
+   {
+    "name": "carrier",
+    "label": "Carrier",
+    "cubeDimension": "[carrier].[H1].[carrier]"
+   }
+  ]
+ }
+}

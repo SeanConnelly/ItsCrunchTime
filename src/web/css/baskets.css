@@ -1,0 +1,9 @@
+/* ---- Baskets: each day's baskets, the ones that can go out and the ones that wait ---- */
+.bk { overflow-y:auto; padding:16px 20px 20px; } .bk p { margin:6px 0; max-width:80em; } .bk .ph { margin-top:0; }
+.bk h3 { margin-top:22px; }
+svg.bars { display:block; width:100%; height:auto; overflow:visible; margin:10px 0 4px; } svg.bars text { font-size:11px; fill:var(--mid); font-variant-numeric:tabular-nums; }
+svg.bars .grid { stroke:var(--rule); } svg.bars .zero { stroke:var(--ink); } svg.bars .out { fill:var(--green); } svg.bars .wait { fill:var(--warn); }
+svg.bars .hit { fill:transparent; cursor:pointer; } svg.bars .hit:hover, svg.bars .hit:focus { fill:var(--rowhover); outline:none; } svg.bars .hit[aria-pressed=true] { fill:var(--rowhover); stroke:var(--ink); }
+svg.bars .chk { stroke:var(--mid); stroke-dasharray:2 3; } svg.bars .chkt { fill:var(--ink); }
+.k-out, .k-wait { width:10px; height:10px; background:var(--green); } .k-wait { background:var(--warn); }
+.bk table a { color:inherit; } .bk td { vertical-align:top; }

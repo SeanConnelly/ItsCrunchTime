@@ -1,0 +1,91 @@
+{
+ "name": "CCExcess",
+ "transformation": {
+  "name": "CCExcessChanges",
+  "rules": [
+   {
+    "description": "Cancel open order lines that are not needed",
+    "name": "CCCancelLines",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Excess).Cancel()",
+    "parameters": [
+     "productId"
+    ],
+    "preprocessor": {
+     "expression": "##class(CrunchCo.Scenario.Excess).Choices()",
+     "type": "ObjectScript",
+     "parameters": [
+      "productId"
+     ],
+     "transformationParameterIdx": 1,
+     "transformationParameter": "choice"
+    },
+    "callAction": "Carry Out Option"
+   }
+  ]
+ },
+ "validation": {
+  "name": "CCExcessChecks",
+  "rules": [
+   {
+    "description": "The component is no shorter in the days checked for a shortage",
+    "name": "CCKeepsCover",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Excess).KeepsCover()",
+    "parameters": [
+     "productId"
+    ]
+   }
+  ]
+ },
+ "impact": {
+  "name": "CCExcessImpacts",
+  "rules": [
+   {
+    "description": "What is not spent",
+    "name": "CCSaved",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Excess).Saved()",
+    "parameters": [
+     "productId"
+    ]
+   },
+   {
+    "description": "Units more short in the hardest case tested",
+    "name": "CCUnitsShort",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Excess).UnitsShort()",
+    "parameters": [
+     "productId"
+    ]
+   },
+   {
+    "description": "Baskets that could wait in the hardest case tested",
+    "name": "CCBasketsWait",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Excess).BasketsWait()",
+    "parameters": [
+     "productId"
+    ]
+   },
+   {
+    "description": "Units that stock falls below its minimum",
+    "name": "CCBelowMinimum",
+    "type": "ObjectScript",
+    "expression": "##class(CrunchCo.Scenario.Excess).BelowMinimum()",
+    "parameters": [
+     "productId"
+    ]
+   }
+  ]
+ },
+ "recommendation": "CrunchCo.Rule.RecommendCancellation",
+ "transformationValidationRulesMapping": [
+  {
+   "transformationRuleName": "CCCancelLines",
+   "validationRuleNames": [
+    "CCKeepsCover"
+   ]
+  }
+ ]
+}

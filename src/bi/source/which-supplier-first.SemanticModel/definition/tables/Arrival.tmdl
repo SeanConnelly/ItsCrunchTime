@@ -1,0 +1,49 @@
+table Arrival
+	lineageTag: 885b3c53-4ec9-09cf-8798-7897bfba2235
+
+	column ShipmentId
+		dataType: string
+		isHidden
+		lineageTag: 5979c285-567d-15be-03db-42b503eca1a7
+		summarizeBy: none
+		sourceColumn: ShipmentId
+
+	column SupplierId
+		dataType: string
+		isHidden
+		lineageTag: e7a4d13b-4049-bfbd-099e-a819e0ddee29
+		summarizeBy: none
+		sourceColumn: SupplierId
+
+	column PromisedOn
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 6848cb15-2eeb-02e4-e0ad-23833267ddbc
+		summarizeBy: none
+		sourceColumn: PromisedOn
+
+	column ArrivedOn
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: e6276f36-1a86-17f2-980d-c89998ec4eef
+		summarizeBy: none
+		sourceColumn: ArrivedOn
+
+	column OnTime
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6fa0a467-2c5c-2ea3-a8b5-de339ab3071b
+		summarizeBy: none
+		sourceColumn: OnTime
+
+	partition Arrival = m
+		mode: import
+		source =
+				let
+					Source = Odbc.Query("Driver={InterSystems IRIS ODBC35};Server=" & Server & ";Port=" & Port & ";Database=SC;", "select * from CrunchCo_BI.Arrival"),
+					Typed = Table.TransformColumnTypes(Source, {{"ShipmentId", type text}, {"SupplierId", type text}, {"PromisedOn", type date}, {"ArrivedOn", type date}, {"OnTime", Int64.Type}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

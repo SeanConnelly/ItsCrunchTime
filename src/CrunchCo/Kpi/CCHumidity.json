@@ -1,0 +1,29 @@
+{
+ "name": "CCHumidity",
+ "label": "Humidity",
+ "description": "Humid spells expected or measured at the warehouse",
+ "baseObject": "SCException",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Humidity",
+ "defaultIssueSeverity": 2,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCHumiditySpells",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[spell].[H1].[spell].&[Open]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "location",
+    "label": "Warehouse",
+    "cubeDimension": "[location].[H1].[location]"
+   }
+  ]
+ }
+}

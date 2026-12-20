@@ -1,0 +1,17 @@
+/* ---- Settings: one page in groups, then the connections; the page's one scroll region ---- */
+.sett { min-height:0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:var(--sbthumb) var(--sbtrack); scrollbar-gutter:stable; padding-right:var(--sbgap); display:flex; flex-direction:column; gap:var(--gap); }
+.sett::-webkit-scrollbar { width:var(--sbw); } .sett::-webkit-scrollbar-track { background:var(--sbtrack); } .sett::-webkit-scrollbar-thumb { background:var(--sbthumb); }
+.grp { background:var(--card); border:1px solid var(--edge); border-radius:6px; padding:10px 16px 12px; }
+.grp h2 { margin:0 0 2px; font-size:.87em; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); }
+.grp .lead { margin:0 0 6px; color:var(--mid); } .grp .lead p { margin:0; } .grp .lead .nm { color:var(--ink); }
+.grp td, .grp th { vertical-align:middle; } .grp td .ds { display:block; color:var(--mid); }
+.grp td.mid, .grp td.ch { color:var(--mid); } .grp td.ch { width:22%; } .grp td.nm { width:44%; }
+.grp input[type=number] { font:inherit; color:var(--ink); background:transparent; border:1px solid var(--mid); border-radius:0; padding:1px 4px; width:5em; text-align:right; font-variant-numeric:tabular-nums; }
+.grp input[type=text] { width:9em; } .grp select { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--mid); border-radius:0; padding:1px 2px; }
+body.dark .grp select { color-scheme:dark; }
+.grp [aria-invalid="true"] { outline:2px solid var(--ink); outline-offset:1px; }
+.grp .cats { display:flex; flex-wrap:wrap; gap:2px 14px; } .grp .cats label { white-space:nowrap; } .grp .cats input { accent-color:var(--ink); margin:0 5px 0 0; vertical-align:-1px; }
+.grp .sv { display:flex; align-items:center; gap:12px; margin-top:8px; } .grp .sv .msg { color:var(--ink); } .grp .sv .msg.bad::before { content:'Not saved. '; color:var(--mid); }
+.grp .unit { color:var(--mid); margin-left:6px; }
+.sechd { margin:6px 0 -4px; font-size:calc(var(--s) * 1.25); }
+.con td.down { color:var(--ink); }

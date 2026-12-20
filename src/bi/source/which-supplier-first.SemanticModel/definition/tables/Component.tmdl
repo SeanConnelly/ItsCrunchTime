@@ -1,0 +1,41 @@
+table Component
+	lineageTag: 2cb05e4b-b783-0be9-82f0-922fed86b4cd
+
+	column ComponentId
+		dataType: string
+		isHidden
+		lineageTag: 53a24001-394a-f881-8e41-a54363f1f25b
+		summarizeBy: none
+		sourceColumn: ComponentId
+
+	column Component
+		dataType: string
+		lineageTag: 5462f52c-caae-7e0a-e1f5-2d4766ba8e61
+		summarizeBy: none
+		sourceColumn: Component
+
+	column Cover
+		dataType: string
+		lineageTag: 4c48af9b-7fa2-c61f-0b75-bfe957dff817
+		summarizeBy: none
+		sourceColumn: Cover
+		sortByColumn: CoverOrder
+
+	column CoverOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 214b46c8-62b6-47cf-5eab-c9097fa1c958
+		summarizeBy: none
+		sourceColumn: CoverOrder
+
+	partition Component = m
+		mode: import
+		source =
+				let
+					Source = Odbc.Query("Driver={InterSystems IRIS ODBC35};Server=" & Server & ";Port=" & Port & ";Database=SC;", "select * from CrunchCo_BI.Component"),
+					Typed = Table.TransformColumnTypes(Source, {{"ComponentId", type text}, {"Component", type text}, {"Cover", type text}, {"CoverOrder", Int64.Type}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

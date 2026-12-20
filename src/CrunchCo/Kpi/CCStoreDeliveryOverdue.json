@@ -1,0 +1,34 @@
+{
+ "name": "CCStoreDeliveryOverdue",
+ "label": "Store delivery overdue",
+ "description": "Store shipments in transit and more than the tolerance past the committed arrival or the carrier estimate",
+ "baseObject": "SalesShipment",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Store Delivery Overdue",
+ "defaultIssueSeverity": 2,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStoreShipments",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[delivery].[H1].[delivery].&[Overdue]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "store",
+    "label": "Store",
+    "cubeDimension": "[store].[H1].[store]"
+   },
+   {
+    "name": "carrier",
+    "label": "Carrier",
+    "cubeDimension": "[carrier].[H1].[carrier]"
+   }
+  ]
+ }
+}

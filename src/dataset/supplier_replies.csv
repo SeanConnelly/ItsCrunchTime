@@ -1,0 +1,13 @@
+SupplierId,Question,Replies,ShipDate
+SUP-0001,ShipDate,0,
+SUP-0001,BringForward,0,
+SUP-0002,ShipDate,1,2026-12-14
+SUP-0002,BringForward,1,
+SUP-0003,ShipDate,0,
+SUP-0003,BringForward,0,
+SUP-0004,ShipDate,1,2026-12-14
+SUP-0004,BringForward,1,
+SUP-0005,ShipDate,1,2026-12-14
+SUP-0005,BringForward,1,
+SUP-0006,ShipDate,0,
+SUP-0006,BringForward,0,

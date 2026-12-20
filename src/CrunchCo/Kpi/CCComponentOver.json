@@ -1,0 +1,29 @@
+{
+ "name": "CCComponentOver",
+ "label": "Component over its need",
+ "description": "Components with an open order line that is not needed",
+ "baseObject": "Product",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Component Over",
+ "defaultIssueSeverity": 3,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCComponentCover",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[level].[H1].[level].&[Over]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "component",
+    "label": "Component",
+    "cubeDimension": "[component].[H1].[component]"
+   }
+  ]
+ }
+}

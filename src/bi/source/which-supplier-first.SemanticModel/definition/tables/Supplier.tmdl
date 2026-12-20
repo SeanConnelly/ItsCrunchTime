@@ -1,0 +1,40 @@
+table Supplier
+	lineageTag: ec136b44-4eed-e3bc-8563-9fac0dd06229
+
+	column SupplierId
+		dataType: string
+		isHidden
+		lineageTag: 44d7ab48-7a4d-d9a0-f9ba-8a0d9c7e9eef
+		summarizeBy: none
+		sourceColumn: SupplierId
+
+	column Supplier
+		dataType: string
+		lineageTag: 715063ce-ea4e-b755-f1af-d4edfdbb43f8
+		summarizeBy: none
+		sourceColumn: Supplier
+
+	column Telephone
+		dataType: string
+		lineageTag: 9a854975-58d3-21c9-ed8f-88ff86896422
+		summarizeBy: none
+		sourceColumn: Telephone
+
+	column CountedFor
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: b19bea6c-f99b-c5e4-6c64-6bae2d03aa42
+		summarizeBy: none
+		sourceColumn: CountedFor
+
+	partition Supplier = m
+		mode: import
+		source =
+				let
+					Source = Odbc.Query("Driver={InterSystems IRIS ODBC35};Server=" & Server & ";Port=" & Port & ";Database=SC;", "select * from CrunchCo_BI.Supplier"),
+					Typed = Table.TransformColumnTypes(Source, {{"SupplierId", type text}, {"Supplier", type text}, {"Telephone", type text}, {"CountedFor", type date}})
+				in
+					Typed
+
+	annotation PBI_ResultType = Table

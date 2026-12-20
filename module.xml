@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Export generator="Cache" version="25">
+  <Document name="crunch-time-sco.ZPM">
+    <Module>
+      <Name>crunch-time-sco</Name>
+      <Version>1.0.0</Version>
+      <Description>Crunch Time SCO: supply chain management for warehouses, on InterSystems Supply Chain Orchestrator (SCO). Install it in the namespace SC of SCO Community Edition 2026.1. It loads the dataset of the Holiday Rush contest, the KPIs, the production and the screens.</Description>
+      <Keywords>supply chain orchestrator sco warehouse interoperability kpi embedded python</Keywords>
+      <Author>
+        <Person>Sean Connelly</Person>
+        <License>MIT</License>
+      </Author>
+      <Packaging>module</Packaging>
+      <SystemRequirements Version=">=2026.1" Interoperability="enabled"/>
+      <SourcesRoot>src</SourcesRoot>
+      <!-- only the classes: the folders also hold Python, JSON and data files -->
+      <Resource Name="CrunchCo.PKG" FilenameExtension=".cls"/>
+      <Resource Name="CrunchCoSim.PKG" FilenameExtension=".cls"/>
+      <!-- the account for SCO's REST APIs; the image's documented one unless given with -D -->
+      <Default Name="ScoUser" Value="superuser"/>
+      <Default Name="ScoPassword" Value="SYS"/>
+      <!-- the setup starts a production and loads data, which ends any transaction around it -->
+      <Defaults>
+        <Parameter Name="NoTransaction">1</Parameter>
+      </Defaults>
+      <!-- what is not a class: the screens, our own dataset, the weather program, the install scripts, the rules in
+           Python, the KPIs and the Scenario Analysis templates. They are read from this folder -->
+      <FileCopy Name="src/web/" InstallDirectory="${mgrdir}crunch-time-sco/web/"/>
+      <FileCopy Name="src/dataset/" InstallDirectory="${mgrdir}crunch-time-sco/dataset/"/>
+      <FileCopy Name="src/weather/" InstallDirectory="${mgrdir}crunch-time-sco/weather/"/>
+      <FileCopy Name="src/installer/" InstallDirectory="${mgrdir}crunch-time-sco/installer/"/>
+      <FileCopy Name="src/CrunchCo/Python/" InstallDirectory="${mgrdir}crunch-time-sco/CrunchCo/Python/"/>
+      <FileCopy Name="src/CrunchCo/Kpi/" InstallDirectory="${mgrdir}crunch-time-sco/CrunchCo/Kpi/"/>
+      <FileCopy Name="src/CrunchCo/Scenario/" InstallDirectory="${mgrdir}crunch-time-sco/CrunchCo/Scenario/"/>
+      <Invoke Class="CrunchCo.Package" Method="Install" Phase="Activate" When="After">
+        <Arg>${mgrdir}crunch-time-sco/</Arg>
+        <Arg>${ScoUser}</Arg>
+        <Arg>${ScoPassword}</Arg>
+      </Invoke>
+      <Invoke Class="CrunchCo.Package" Method="Remove" Phase="Unconfigure" When="Before"/>
+    </Module>
+  </Document>
+</Export>

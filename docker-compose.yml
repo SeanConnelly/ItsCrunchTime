@@ -1,0 +1,59 @@
+# Crunch Time SCO, on InterSystems Supply Chain Orchestrator Community Edition.
+# Start and install with ./install.sh (it runs "docker compose up" and then the installer inside the container).
+# Ports: HR_WEB_PORT (default 52773) and HR_SUPERSERVER_PORT (default 1972) on the Docker host.
+services:
+  # One-off: gives the data volume to the IRIS user and seeds the web gateway's configuration.
+  init:
+    image: containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3
+    user: root
+    entrypoint: ["/bin/sh", "-c", "chown 51773:51773 /external && { [ -f /webgateway-shared/CSP.ini ] || cp /seed/CSP.ini /seed/CSP.conf /webgateway-shared/; }"]
+    volumes:
+      - external:/external
+      - webgateway:/webgateway-shared
+      - ./src/installer/webgateway:/seed:ro
+
+  # A simulated weather service, outside IRIS. The production reads the humidity forecast from it over HTTP.
+  weather:
+    image: python:3.13-alpine
+    init: true
+    command: ["python", "-u", "/app/server.py"]
+    volumes:
+      - ./src/weather:/app:ro
+      - ./src/dataset:/data:ro
+
+  sco:
+    image: containers.intersystems.com/intersystems/supplychainorchestrator-community:2026.1-1.7.3
+    hostname: sco
+    depends_on:
+      init:
+        condition: service_completed_successfully
+      weather:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${HR_SUPERSERVER_PORT:-1972}:1972"
+    environment:
+      - ISC_DATA_DIRECTORY=/external/dur
+    volumes:
+      - external:/external
+      - ./src:/opt/hr/src:ro
+
+  webgateway:
+    image: containers.intersystems.com/intersystems/webgateway:2026.1
+    init: true
+    hostname: webgateway
+    depends_on:
+      - sco
+    ports:
+      - "${HR_WEB_PORT:-52773}:80"
+    environment:
+      - ISC_DATA_DIRECTORY=/webgateway-shared/durable
+      - ISC_CSP_CONF_FILE=/webgateway-shared/CSP.conf
+      - ISC_CSP_INI_FILE=/webgateway-shared/CSP.ini
+    volumes:
+      - webgateway:/webgateway-shared
+
+volumes:
+  external:
+  webgateway:

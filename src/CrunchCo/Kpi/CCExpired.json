@@ -1,0 +1,29 @@
+{
+ "name": "CCExpired",
+ "label": "Expired stock",
+ "description": "Lots past their expiry date with units on hand",
+ "baseObject": "ProductInventory",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Expired Stock",
+ "defaultIssueSeverity": 2,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStock",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[shelf].[H1].[shelf].&[Expired]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "component",
+    "label": "Component",
+    "cubeDimension": "[component].[H1].[component]"
+   }
+  ]
+ }
+}

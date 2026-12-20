@@ -1,0 +1,34 @@
+{
+ "name": "CCLateToPack",
+ "label": "Late to pack",
+ "description": "Store order lines not shipped, more than the tolerance past the committed ship date",
+ "baseObject": "SalesOrderLine",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Late To Pack",
+ "defaultIssueSeverity": 2,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStoreOrderLines",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[state].[H1].[state].&[Overdue]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "store",
+    "label": "Store",
+    "cubeDimension": "[store].[H1].[store]"
+   },
+   {
+    "name": "basket",
+    "label": "Basket",
+    "cubeDimension": "[basket].[H1].[basket]"
+   }
+  ]
+ }
+}

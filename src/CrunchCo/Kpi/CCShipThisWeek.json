@@ -1,0 +1,29 @@
+{
+ "name": "CCShipThisWeek",
+ "label": "Ship this week",
+ "description": "Lots that become short-dated within the save window",
+ "baseObject": "ProductInventory",
+ "status": "Active",
+ "type": "DeepSee",
+ "issueKpi": true,
+ "analysisService": "Ship This Week",
+ "defaultIssueSeverity": 3,
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCStock",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "[shelf].[H1].[shelf].&[LeavesThisWeek]"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "component",
+    "label": "Component",
+    "cubeDimension": "[component].[H1].[component]"
+   }
+  ]
+ }
+}

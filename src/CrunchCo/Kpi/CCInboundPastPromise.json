@@ -1,0 +1,26 @@
+{
+ "name": "CCInboundPastPromise",
+ "label": "Inbound past the promised date",
+ "description": "Supplier shipments in transit past the arrival the supplier promised",
+ "baseObject": "SupplyShipment",
+ "status": "Active",
+ "type": "DeepSee",
+ "watchingThreshold": 0,
+ "warningThreshold": 1,
+ "deepseeKpiSpec": {
+  "namespace": "SC",
+  "cube": "CCSupplyShipments",
+  "kpiMeasure": "%COUNT",
+  "valueType": "raw",
+  "kpiConditions": [
+   "%OR({[promised].[H1].[promised].&[Late],[promised].[H1].[promised].&[Overdue]})"
+  ],
+  "kpiDimensions": [
+   {
+    "name": "supplier",
+    "label": "Supplier",
+    "cubeDimension": "[supplier].[H1].[supplier]"
+   }
+  ]
+ }
+}
