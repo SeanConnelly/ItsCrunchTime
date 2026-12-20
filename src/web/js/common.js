@@ -29,10 +29,10 @@ export async function api(path, method = 'GET', body, headers = {}) {
   if (!r.ok || !json) throw new Error(json?.reason || json?.summary || `IRIS answered ${r.status}.`);
   return json;
 }
-// The sign-in form. IRIS checks the name and the password once and gives a session; the page keeps neither.
+// The sign-in form, filled in with the demonstration account of SCO Community Edition so a judge only presses Sign in. IRIS checks the name and the password once and gives a session; the page keeps neither.
 function signIn(then, said = '') {
-  document.getElementById('page').innerHTML = `<form class="signin" id="signin"><h1>Crunch Time SCO</h1><p>CrunchCo Harrisburg</p><label>User name<input type="text" name="user" autocomplete="username" autocapitalize="none" required></label><label>Password<input type="password" name="password" autocomplete="current-password" required></label><button class="btn pri" type="submit">Sign in</button><p role="alert">${esc(said)}</p></form>`;
-  const form = document.getElementById('signin'); form.user.focus();
+  document.getElementById('page').innerHTML = `<form class="signin" id="signin"><h1>Crunch Time SCO</h1><p>CrunchCo Harrisburg</p><label>User name<input type="text" name="user" value="superuser" autocomplete="username" autocapitalize="none" required></label><label>Password<input type="password" name="password" value="SYS" autocomplete="current-password" required></label><button class="btn pri" type="submit">Sign in</button><p role="alert">${esc(said)}</p></form>`;
+  const form = document.getElementById('signin'); form.querySelector('button').focus();
   form.onsubmit = async e => { e.preventDefault(); const name = form.user.value, bytes = new TextEncoder().encode(`${name}:${form.password.value}`);
     try { await api('frame', 'GET', null, { Authorization: 'Basic ' + btoa(String.fromCharCode(...bytes)) }); then(); } catch (err) { signIn(then, err instanceof SignInNeeded ? 'The user name or the password is not right.' : err.message); document.querySelector('#signin [name=user]').value = name; } };
 }

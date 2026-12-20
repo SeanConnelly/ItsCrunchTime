@@ -23,7 +23,7 @@ const decide = async (option, { comment, date } = {}) => {
 const run = async (name, f) => { if (readOnly && !READS.includes(name)) return; console.log('\n' + name); try { await f(); } catch (e) { ok(false, e.message.split('\n')[0]); await shot('failed'); } };
 
 await run('sign in', async () => {
-  await open('index.html', '#signin'); await page.fill('[name=user]', HR_USER); await page.fill('[name=password]', 'wrong'); await page.click('#signin button');
+  await open('index.html', '#signin'); ok(await page.inputValue('[name=user]') === 'superuser' && await page.inputValue('[name=password]') === 'SYS', 'the form is filled in with superuser and SYS'); await page.fill('[name=user]', HR_USER); await page.fill('[name=password]', 'wrong'); await page.click('#signin button');
   await until('a wrong password is refused', async () => /not right/.test(await text('#signin'))); await page.fill('[name=password]', HR_PASSWORD); await page.click('#signin button'); await page.waitForSelector('.bar-top'); ok(true, 'signed in'); });
 await run('Dashboard', async () => { await page.waitForTimeout(500); await shot('dashboard');
   ok(await page.evaluate(() => document.body.classList.contains('dark')), 'dark unless the person chose light');

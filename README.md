@@ -282,6 +282,8 @@ cd ItsCrunchTime
 
 The script starts the containers, downloads the contest's dataset, loads it, and waits until SCO has raised and analysed the issues. This takes 8 to 9 minutes once the images are downloaded. It has been tested on Ubuntu, and not on Windows or macOS.
 
+When it finishes, open `http://localhost:52773/crunchco/index.html`. The user name is `superuser` and the password is `SYS`. The sign-in form is already filled in with them, so press Sign in.
+
 | Variable | Default | Meaning |
 |---|---|---|
 | `HR_WEB_PORT` | 52773 | Web port on the host |
@@ -318,7 +320,7 @@ A package cannot add a container, so the weather service runs as a Python progra
 
 ## Try it
 
-Open `http://localhost:52773/crunchco/index.html` and sign in as `superuser` with the password `SYS`.
+Open `http://localhost:52773/crunchco/index.html` and press Sign in. The form is filled in with the user name `superuser` and the password `SYS`.
 
 1. Open **Dashboard**. The first column shows 18 problems that need a decision. SCO holds one issue for each record, and the screens group those of the same kind, such as 36 late deliveries to stores.
 2. Open **Issues** and select the **Late** row for **Store deliveries** to see what the carriers answered.
