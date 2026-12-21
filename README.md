@@ -4,6 +4,8 @@ Crunch Time SCO is a demonstration project created for the InterSystems Holiday 
 
 Follow Sam, CrunchCo's warehouse manager, as he tackles late deliveries, expiring stock, over-ordering and damp weather in the busy weeks leading up to Christmas, finding more than $200,000 in savings and protected sales along the way.
 
+**[Try the live demo](https://itscrunchtime.developer.iris-cloud.app)**. The sign-in form is filled in with the demo account, `sam` / `sam`, so press **Sign in**.
+
 ## The Crunch Time Story
 
 <a href="https://www.youtube.com/watch?v=ooT-XdOqLHs"><img src="https://raw.githubusercontent.com/SeanConnelly/ItsCrunchTime/main/docs/images/video-tour.png" alt="Play the video on YouTube"></a>
@@ -259,16 +261,19 @@ The shelf life of new goods, the 21 days and the 70% are on the Settings screen.
 
 | Bonus Title | Proof | Added |
 |---|---|---|
-| Embedded Python | [CrunchCo.OrderRules](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/OrderRules.cls), with [order_rules.py](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/Python/order_rules.py) and [sco_records.py](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/Python/sco_records.py) | + |
-| Docker Container Usage | [docker-compose.yml](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/docker-compose.yml), [install.sh](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/install.sh) | + |
-| IPM Package Deployment | [module.xml](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/module.xml), [CrunchCo.Package](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/Package.cls) | + |
-| Build Your Own Dataset | [Four data files and their description](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/dataset/README.md), loaded into three new tables by [CrunchCoSim.Dataset](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCoSim/Dataset.cls) | + |
-| Business Intelligence Visualization | [Power BI report](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/bi/which-supplier-first.pbix) and [its description](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/bi/README.md) | + |
-| Video | [Crunch Time SCO on YouTube](https://www.youtube.com/watch?v=ooT-XdOqLHs) | + |
-| Find a Bug in Supply Chain Orchestrator | Six bugs reported in [issue 118](https://github.com/intersystems-community/sco-bug-reports/issues/118). First bug: [one bad issue KPI stops `SC_MasterTask` for every KPI](https://github.com/intersystems-community/sco-bug-reports/issues/118) (finding 1). Second bug: [an issue is never marked as waiting for a person](https://github.com/intersystems-community/sco-bug-reports/issues/118) (finding 2) | + |
-| Complete the Survey | Done, 20 December 2026 | + |
-| First Article on Developer Community | [It’s Crunch Time! Building Better Software with AI](https://community.intersystems.com/post/it%E2%80%99s-crunch-time-building-better-software-ai) | + |
+| Embedded Python | [CrunchCo.OrderRules](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/OrderRules.cls), with [order_rules.py](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/Python/order_rules.py) and [sco_records.py](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/Python/sco_records.py) | 3 |
+| Docker Container Usage | [docker-compose.yml](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/docker-compose.yml), [install.sh](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/install.sh); the commands are under [Install](https://github.com/SeanConnelly/ItsCrunchTime#install), and a warehouse task to try under [Try it](https://github.com/SeanConnelly/ItsCrunchTime#try-it) | 2 |
+| IPM Package Deployment | [crunch-time-sco in the IPM registry](https://pm.community.intersystems.com/packages/crunch-time-sco), [module.xml](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/module.xml), [CrunchCo.Package](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCo/Package.cls); the install command and how to check it are under [Install with IPM](https://github.com/SeanConnelly/ItsCrunchTime#install-with-ipm) | 2 |
+| Online Demo | [itscrunchtime.developer.iris-cloud.app](https://itscrunchtime.developer.iris-cloud.app) on InterSystems Developer Cloud. The sign-in form is filled in with the demo account, `sam` / `sam`. The demo goes back to its installed state 30 minutes after a visitor's last change ([Dockerfile](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/Dockerfile), [CrunchCoDemo](https://github.com/SeanConnelly/ItsCrunchTime/tree/main/src/CrunchCoDemo)) | 2 |
+| Build Your Own Dataset | [Four data files and their description](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/dataset/README.md), loaded into three new tables by [CrunchCoSim.Dataset](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCoSim/Dataset.cls) | 3 |
+| Business Intelligence Visualization | [Power BI report](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/bi/which-supplier-first.pbix) and [its description](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/bi/README.md) | 3 |
+| Video | [Crunch Time SCO on YouTube](https://www.youtube.com/watch?v=ooT-XdOqLHs) | 3 |
+| Find a Bug in Supply Chain Orchestrator | Six bugs reported in [issue 118](https://github.com/intersystems-community/sco-bug-reports/issues/118). First bug: [one bad issue KPI stops `SC_MasterTask` for every KPI](https://github.com/intersystems-community/sco-bug-reports/issues/118) (finding 1). Second bug: [an issue is never marked as waiting for a person](https://github.com/intersystems-community/sco-bug-reports/issues/118) (finding 2) | 3 |
+| Complete the Survey | Done, 20 December 2026 | 1 |
+| First Article on Developer Community | [It’s Crunch Time! Building Better Software with AI](https://community.intersystems.com/post/it%E2%80%99s-crunch-time-building-better-software-ai) | 2 |
 | Second Article on Developer Community | Link to follow | |
+
+Total claimed: 24 points.
 
 ## Install
 
