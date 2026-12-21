@@ -265,7 +265,7 @@ The shelf life of new goods, the 21 days and the 70% are on the Settings screen.
 | Build Your Own Dataset | [Four data files and their description](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/dataset/README.md), loaded into three new tables by [CrunchCoSim.Dataset](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/CrunchCoSim/Dataset.cls) | + |
 | Business Intelligence Visualization | [Power BI report](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/bi/which-supplier-first.pbix) and [its description](https://github.com/SeanConnelly/ItsCrunchTime/blob/main/src/bi/README.md) | + |
 | Video | [Crunch Time SCO on YouTube](https://www.youtube.com/watch?v=ooT-XdOqLHs) | + |
-| Find a Bug in Supply Chain Orchestrator | [Six findings in one report, issue 118](https://github.com/intersystems-community/sco-bug-reports/issues/118) | + |
+| Find a Bug in Supply Chain Orchestrator | Six bugs reported in [issue 118](https://github.com/intersystems-community/sco-bug-reports/issues/118). First bug: [one bad issue KPI stops `SC_MasterTask` for every KPI](https://github.com/intersystems-community/sco-bug-reports/issues/118) (finding 1). Second bug: [an issue is never marked as waiting for a person](https://github.com/intersystems-community/sco-bug-reports/issues/118) (finding 2) | + |
 | Complete the Survey | Done, 20 December 2026 | + |
 | First Article on Developer Community | [It’s Crunch Time! Building Better Software with AI](https://community.intersystems.com/post/it%E2%80%99s-crunch-time-building-better-software-ai) | + |
 | Second Article on Developer Community | Link to follow | |
