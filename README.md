@@ -267,7 +267,7 @@ The shelf life of new goods, the 21 days and the 70% are on the Settings screen.
 | Video | [Crunch Time SCO on YouTube](https://www.youtube.com/watch?v=ooT-XdOqLHs) | + |
 | Find a Bug in Supply Chain Orchestrator | Six bug reports, links to follow | |
 | Complete the Survey | To follow | |
-| First Article on Developer Community | Link to follow | |
+| First Article on Developer Community | [It’s Crunch Time! Building Better Software with AI](https://community.intersystems.com/post/it%E2%80%99s-crunch-time-building-better-software-ai) | + |
 | Second Article on Developer Community | Link to follow | |
 
 ## Install
