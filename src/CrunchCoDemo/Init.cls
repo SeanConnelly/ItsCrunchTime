@@ -2,10 +2,10 @@ Include %occStatus
 
 /// The IRIS init method of the online demo on InterSystems Developer Cloud (the Dockerfile in the root):
 /// <code>SC:##class(CrunchCoDemo.Init).Run()</code>. Not part of an install with install.sh or IPM.
-/// <p>The install is done when the image is built (<method>Build</method>), because Developer Cloud runs the init
-/// method as a start hook with a short time limit. <method>Run</method>, at every start of the container, only sets
-/// the administrator password, creates the demo account, schedules the reset and starts the weather service. Every
-/// step can be repeated.</p>
+/// <p>Developer Cloud runs the init method as a start hook, which must end quickly. So <method>Run</method> sets the
+/// administrator password and starts <method>Install</method> as a background job, which does the rest. The job
+/// writes its result to the IRIS log (messages.log), where the Developer Cloud portal shows it. Every step can be
+/// repeated, so the same happens at every start of the container.</p>
 Class CrunchCoDemo.Init
 {
 
@@ -18,8 +18,8 @@ Parameter FOLDER = "/opt/hr/src/";
 /// The accounts that get the administrator password.
 Parameter ADMINS = "superuser,_SYSTEM,Admin";
 
-/// Minutes the build waits for SCO to raise and analyse the issues.
-Parameter WAIT = 20;
+/// Tries of the install, a minute apart: just after a start IRIS's Task Manager can hold the lock the install needs.
+Parameter TRIES = 5;
 
 /// The init method: quick, every start.
 ClassMethod Run() As %Status
@@ -27,41 +27,31 @@ ClassMethod Run() As %Status
     set password = $system.Util.GetEnviron("CRUNCH_ADMIN_PASSWORD")
     if password = "" set password = "SYS"
     set sc = ..AdminPassword(password)
-    if $$$ISOK(sc) set sc = ..Credentials(password)
-    if $$$ISOK(sc) set sc = ..DemoUser()
-    if $$$ISOK(sc) set sc = ##class(CrunchCoDemo.Reset).Schedule()
-    // the weather service is a Python program beside IRIS; a job of its own, so it outlives the start hook
-    if $$$ISOK(sc) job ##class(CrunchCo.Package).Weather()
-    if $$$ISERR(sc) { do $system.Status.DisplayError(sc) } else { write !, "CRUNCH-DEMO-OK", ! }
+    if $$$ISOK(sc) job ##class(CrunchCoDemo.Init).Install(password)
+    if $$$ISERR(sc) { do $system.Status.DisplayError(sc) } else { write !, "CRUNCH-DEMO-OK: the install goes on in the background", ! }
     return sc
 }
 
-/// The install, while the image is built: as the IPM package does it (<class>CrunchCo.Package</class>), with the
-/// image's own password, then a wait until SCO has raised and analysed the issues, so the demo is ready at its start.
-ClassMethod Build() As %Status
+/// The install, as the IPM package does it (<class>CrunchCo.Package</class>), then what the demo adds. It also starts
+/// the weather service, a Python program beside IRIS. SCO raises the issues in the minutes after.
+ClassMethod Install(password As %String)
 {
-    set sc = ##class(CrunchCo.Package).Install(..#FOLDER, "superuser", "SYS")
-    if $$$ISERR(sc) return sc
-    for minute = 1:1:..#WAIT * 2 {
-        if ..Ready() write !, "build: SCO has raised and analysed the issues", ! return $$$OK
-        hang 30
+    do ..Log("install started")
+    for try = 1:1:..#TRIES {
+        set sc = ##class(CrunchCo.Package).Install(..#FOLDER, "superuser", password)
+        quit:$$$ISOK(sc)
+        do ..Log("install try "_try_" failed: "_$system.Status.GetErrorText(sc))
+        hang 60
     }
-    return $$$ERROR($$$GeneralError, "SCO did not raise and analyse the issues in "_..#WAIT_" minutes")
+    if $$$ISOK(sc) set sc = ..Credentials(password)
+    if $$$ISOK(sc) set sc = ..DemoUser()
+    if $$$ISOK(sc) set sc = ##class(CrunchCoDemo.Reset).Schedule()
+    do ..Log($select($$$ISOK(sc): "install OK", 1: "install FAILED: "_$system.Status.GetErrorText(sc)), $select($$$ISOK(sc): 0, 1: 2))
 }
 
-/// The issues are raised and analysed, and the late shipments have been checked with the carriers.
-ClassMethod Ready() As %Boolean
+ClassMethod Log(text As %String, severity As %Integer = 0) [ Private ]
 {
-    set issues = ..Count("select count(*) as n from SC_Data.Issue")
-    set busy = ..Count("select count(*) as n from SC_Core_Data_Internal.IssueAnalysis where status not in ('completed', 'workflow', 'failed', 'terminated')")
-    set checked = ..Count("select count(*) as n from SC_Data.Issue where triggerObjectId in ('CCInboundLate', 'CCStoreDeliveryOverdue')")
-    return issues && 'busy && (checked = 52)
-}
-
-ClassMethod Count(sql As %String) As %Integer [ Private ]
-{
-    set rs = ##class(%SQL.Statement).%ExecDirect(, sql)
-    return $select(rs.%Next(): +rs.%Get("n"), 1: 0)
+    do ##class(%SYS.System).WriteToConsoleLog("[Crunch Time demo] "_text, , severity)
 }
 
 /// The image's administrator accounts all have the published password SYS.

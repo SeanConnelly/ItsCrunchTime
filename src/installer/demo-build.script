@@ -1,7 +1,6 @@
 set sc = $system.OBJ.LoadDir("/opt/hr/src/CrunchCo", "ck-d", .errors, 1)
 if sc set sc = $system.OBJ.LoadDir("/opt/hr/src/CrunchCoSim", "ck-d", .errors, 1)
 if sc set sc = $system.OBJ.LoadDir("/opt/hr/src/CrunchCoDemo", "ck-d", .errors, 1)
-if sc set sc = ##class(CrunchCoDemo.Init).Build()
 if 'sc do $system.Status.DisplayError(sc) do $system.Process.Terminate(, 1)
 write !, "BUILD-OK", !
 halt
