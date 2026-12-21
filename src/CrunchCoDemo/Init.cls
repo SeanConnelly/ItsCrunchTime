@@ -2,32 +2,66 @@ Include %occStatus
 
 /// The IRIS init method of the online demo on InterSystems Developer Cloud (the Dockerfile in the root):
 /// <code>SC:##class(CrunchCoDemo.Init).Run()</code>. Not part of an install with install.sh or IPM.
-/// <p>It runs at every start of the container. It sets the administrator password, installs Crunch Time SCO as the
-/// IPM package does (<class>CrunchCo.Package</class>), creates the demo account and schedules the reset. Every step
-/// can be repeated.</p>
+/// <p>The install is done when the image is built (<method>Build</method>), because Developer Cloud runs the init
+/// method as a start hook with a short time limit. <method>Run</method>, at every start of the container, only sets
+/// the administrator password, creates the demo account, schedules the reset and starts the weather service. Every
+/// step can be repeated.</p>
 Class CrunchCoDemo.Init
 {
 
 /// The demo account. The password is the same, and is filled in on the sign-in form.
 Parameter USER = "sam";
 
-/// Where the Dockerfile put the released code.
+/// Where the Dockerfile put the code.
 Parameter FOLDER = "/opt/hr/src/";
 
 /// The accounts that get the administrator password.
 Parameter ADMINS = "superuser,_SYSTEM,Admin";
 
+/// Minutes the build waits for SCO to raise and analyse the issues.
+Parameter WAIT = 20;
+
+/// The init method: quick, every start.
 ClassMethod Run() As %Status
 {
     set password = $system.Util.GetEnviron("CRUNCH_ADMIN_PASSWORD")
     if password = "" set password = "SYS"
     set sc = ..AdminPassword(password)
-    if $$$ISOK(sc) set sc = ##class(CrunchCo.Package).Install(..#FOLDER, "superuser", password)
     if $$$ISOK(sc) set sc = ..Credentials(password)
     if $$$ISOK(sc) set sc = ..DemoUser()
     if $$$ISOK(sc) set sc = ##class(CrunchCoDemo.Reset).Schedule()
+    // the weather service is a Python program beside IRIS; a job of its own, so it outlives the start hook
+    if $$$ISOK(sc) job ##class(CrunchCo.Package).Weather()
     if $$$ISERR(sc) { do $system.Status.DisplayError(sc) } else { write !, "CRUNCH-DEMO-OK", ! }
     return sc
+}
+
+/// The install, while the image is built: as the IPM package does it (<class>CrunchCo.Package</class>), with the
+/// image's own password, then a wait until SCO has raised and analysed the issues, so the demo is ready at its start.
+ClassMethod Build() As %Status
+{
+    set sc = ##class(CrunchCo.Package).Install(..#FOLDER, "superuser", "SYS")
+    if $$$ISERR(sc) return sc
+    for minute = 1:1:..#WAIT * 2 {
+        if ..Ready() write !, "build: SCO has raised and analysed the issues", ! return $$$OK
+        hang 30
+    }
+    return $$$ERROR($$$GeneralError, "SCO did not raise and analyse the issues in "_..#WAIT_" minutes")
+}
+
+/// The issues are raised and analysed, and the late shipments have been checked with the carriers.
+ClassMethod Ready() As %Boolean
+{
+    set issues = ..Count("select count(*) as n from SC_Data.Issue")
+    set busy = ..Count("select count(*) as n from SC_Core_Data_Internal.IssueAnalysis where status not in ('completed', 'workflow', 'failed', 'terminated')")
+    set checked = ..Count("select count(*) as n from SC_Data.Issue where triggerObjectId in ('CCInboundLate', 'CCStoreDeliveryOverdue')")
+    return issues && 'busy && (checked = 52)
+}
+
+ClassMethod Count(sql As %String) As %Integer [ Private ]
+{
+    set rs = ##class(%SQL.Statement).%ExecDirect(, sql)
+    return $select(rs.%Next(): +rs.%Get("n"), 1: 0)
 }
 
 /// The image's administrator accounts all have the published password SYS.

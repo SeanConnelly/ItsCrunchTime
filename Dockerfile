@@ -2,7 +2,8 @@
 # (To run Crunch Time SCO yourself, use ./install.sh, which uses docker-compose.yml.)
 #
 # SCO Community Edition with the classes of src/ compiled, and the sign-in form filled in with the demo account.
-# The data, production and KPIs are installed when the container starts, by the IRIS init method
+# The install (data, cubes, production, KPIs, the issues SCO raises) is done while the image is built. At every start
+# of the container the IRIS init method sets the admin password, the demo account, the reset and the weather service:
 #
 #   SC:##class(CrunchCoDemo.Init).Run()
 #
