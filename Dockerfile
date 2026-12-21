@@ -19,9 +19,13 @@ USER irisowner
 RUN printf 'RedirectMatch ^/$ /crunchco/index.html\nRedirectMatch ^/crunchco/?$ /crunchco/index.html\n' >> /usr/irissys/httpd/conf/httpd-local.conf
 
 COPY --chown=irisowner:irisowner src /opt/hr/src
+# Developer Cloud gives the container 1, 2 or 4 GB. Sized from the host's memory, IRIS's caches outgrow that and the
+# container is stopped: fix them, small.
+RUN printf '[config]\nglobals=0,0,256,0,0,0\nroutines=64\n' > /tmp/memory.cpf
 # visitors sign in with the demo account, not the administrator
 RUN sed -i 's/value="superuser"/value="sam"/; s/value="SYS"/value="sam"/' /opt/hr/src/web/js/common.js \
  && grep -q 'value="sam" autocomplete="current-password"' /opt/hr/src/web/js/common.js \
  && iris start IRIS quietly \
+ && iris merge IRIS /tmp/memory.cpf \
  && iris session IRIS -U SC < /opt/hr/src/installer/demo-build.script \
  && iris stop IRIS quietly
